@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton carriers fall outside all three frozen obligations. Two-element chains and two-element antichains fall inside the common domain.",
+      "clause": "finite-poset-domain",
+      "conclusion": "The common implication requires the formula and both endpoint equivalences for each finite poset of the designated size.",
+      "definitions": "The partial order gives the source relation on P. Fintype enumerates the carrier, and decidable equality supports finite subset operations.",
+      "dependencies": "Section 2 supplies the finite partial-order setting, and Proposition 3 and Corollary 2 supply the cardinality restriction.",
+      "hypotheses": "The inequality on Fintype.card is the frozen assumption that P has at least two elements. Finite carriers admit decidable equality classically.",
+      "nonvacuity": "A two-element chain with its ordinary order provides an instance satisfying the cardinality hypothesis. Its antichain width is one.",
+      "quantifiers": "The outer binder ranges over a carrier and all choices of its finite enumeration and partial order. The size hypothesis governs the entire conjunction.",
+      "scope_and_credit": "Boldi and Vigna impose this restriction for the bounds. The frozen manuscript keeps the restriction when adjoining the TrureTuring identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset satisfies convexity vacuously and the full subset satisfies it by full membership. Singletons are convex by antisymmetry.",
+      "clause": "order-convex-interval",
+      "conclusion": "The consequent z ∈ I occupies exactly the membership position in the source interval definition.",
+      "definitions": "An interval is an arbitrary order-convex subset in the original partial order. Endpoints serve as universally quantified tests of convexity.",
+      "dependencies": "Section 2, printed page 4, defines the intervals used by Definition 1. The discussion of Figure 6 on page 21 distinguishes vertical paths from all convex subsets.",
+      "hypotheses": "Convexity applies when both a and b belong to I and the original order satisfies a ≤ z ≤ b.",
+      "nonvacuity": "On a chain of three points, the subset of the two extreme points fails the predicate, since the middle point lies between them.",
+      "quantifiers": "For each subset I, every pair of members and every carrier point between those members must satisfy the membership implication.",
+      "scope_and_credit": "The convexity predicate expresses the interval convention of Boldi and Vigna throughout the sweep dimension definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the empty interval any existing index works, while the full interval admits no outside point. Fin 0 supplies no index.",
+      "clause": "sweep-family",
+      "conclusion": "The relation is applied in the order y then x. Since y is outside I, the related points are distinct whenever x belongs to I.",
+      "definitions": "Fin k indexes k possibly repeated linear-order relations on the carrier. Each relation is arbitrary subject to IsLinearOrder.",
+      "dependencies": "Definition 1 on printed page 19 gives the family and separation rule. It uses the interval definition from Section 2.",
+      "hypotheses": "The tested subset must satisfy the original partial-order convexity predicate, and the separated point must lie outside that subset.",
+      "nonvacuity": "A singleton interval in a two-element carrier gives a separation requirement with both an outside point and an inside point.",
+      "quantifiers": "The system is chosen first. For each interval and outside point, a single index can depend on that pair and must work for every point of the interval.",
+      "scope_and_credit": "Boldi and Vigna define a tuple of linear orders and explicitly allow repetitions. The individual orders need only be linear on the carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the frozen domain the empty interval forces a positive family size. The default branch is unreachable there by finite sweep existence.",
+      "clause": "least-sweep-size",
+      "conclusion": "The existential branch therefore computes the least attainable family size on every poset in the target domain.",
+      "definitions": "s(P) is the least number of orders in a sweep system. Lean computes the natural-number minimum through the existential predicate HasSweep.",
+      "dependencies": "Definition 1 specifies the minimum. The proof of Proposition 4 on printed page 27 describes the finite construction with each point first.",
+      "hypotheses": "On a finite carrier an order putting each given point first can be selected, and one such order per point gives an admissible finite family.",
+      "nonvacuity": "For a two-element chain the two opposite orders form a sweep system, and separating both singleton intervals requires both orders.",
+      "quantifiers": "The existence condition ranges over natural numbers k and invokes HasSweep at each k. Nat.find selects the smallest witnessing index.",
+      "scope_and_credit": "The least-size definition follows Boldi and Vigna. The fallback only totalizes the standalone Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty antichain supplies a score of zero. A singleton has score one, so the zero score of a rejected subset cannot change the maximum on this domain.",
+      "clause": "width",
+      "conclusion": "The natural-number supremum of the finite list of scores is the maximum size of an antichain.",
+      "definitions": "Width is the maximum of the cardinalities of subsets that are antichains under the original partial order. Rejected subsets contribute zero.",
+      "dependencies": "The definitions of chains, antichains, and width are in Section 2 on printed page 3. Corollary 2 uses precisely this width.",
+      "hypotheses": "The carrier is finite and its partial order is the same order used in IsInterval and in both endpoint characterizations.",
+      "nonvacuity": "A finite chain of at least two elements has width one, while a two-element antichain has width two.",
+      "quantifiers": "The powerset enumerates all subsets of the finite carrier and the supremum takes their scores. Antichain comparability is tested pairwise on distinct elements.",
+      "scope_and_credit": "The manuscript and target use the ordinary finite-poset width recorded by Boldi and Vigna in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset belongs to the filter and supplies the nonempty cardinality image. Every two-element subset also passes the filter.",
+      "clause": "three-chain-free-maximum",
+      "conclusion": "The image under Finset.card records all eligible subset sizes, and max-prime selects the largest size.",
+      "definitions": "Strict comparison comes from the original partial order. Transitivity makes the forbidden triple a chain of three distinct elements.",
+      "dependencies": "Proposition 3 on printed pages 25–26 defines theta and uses subposets with the restriction of the original order.",
+      "hypotheses": "Candidates are subsets of the finite carrier and carry the induced partial order. No convexity requirement is imposed on these subsets.",
+      "nonvacuity": "In the three-element total order the full carrier fails the filter, and every pair passes. The resulting maximum is two.",
+      "quantifiers": "The filter tests every finite subset. For each candidate it rules out every triple of its members with two consecutive strict comparisons.",
+      "scope_and_credit": "Boldi and Vigna define this invariant and prove its lower-bound relation to sweep dimension. The identity with sweep dimension is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes all two-element carriers. The restriction to size at least two applies to the registered identity as well as the two classifications.",
+      "clause": "general-formula",
+      "conclusion": "The first conjunct requires an exact numerical equality, including the upper inequality s(P) ≤ θ(P) that completes the formula.",
+      "definitions": "The left side is the smallest sweep family size and the right side is the maximum size of a subset having no strict three-element chain.",
+      "dependencies": "The mathematical inputs are Definition 1 and the theta of Proposition 3. The complete formal identity is the first conjunct of Endpoints.result.",
+      "hypotheses": "The common finite-poset and size hypotheses govern this equality together with the two endpoint claims.",
+      "nonvacuity": "For the two-element chain a two-order sweep is required and the whole carrier is eligible for theta, giving equality at two.",
+      "quantifiers": "The equality holds for every carrier and partial order selected by the outer binder with at least two elements.",
+      "scope_and_credit": "Proposition 3(3) proves θ(P) ≤ s(P). The frozen source explicitly credits TrureTuring for s(P) = θ(P).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one is included and makes the lower value two. A two-element antichain also has lower value two, now with width two.",
+      "clause": "lower-width-endpoint",
+      "conclusion": "The equivalence requires that attaining max(2,w(P)) imply the stated disjunction and that either alternative imply equality.",
+      "definitions": "The chain alternative is pairwise comparability. The antichain alternative is pairwise incomparability of distinct carrier points.",
+      "dependencies": "Corollary 2 gives the lower number, and §6 asks for its equality cases. Endpoints.result states this equivalence as its second conjunct.",
+      "hypotheses": "The original partial order, finite cardinality, and the common condition of at least two points are the only mathematical hypotheses.",
+      "nonvacuity": "A two-element chain satisfies the chain alternative. A poset consisting of one comparable pair and an isolated point satisfies neither alternative.",
+      "quantifiers": "Every eligible poset is tested. On the right, each predicate tests pairs throughout the entire carrier, with the relation of that poset.",
+      "scope_and_credit": "Boldi and Vigna ask for the classification in §6, second bullet on printed page 31. TrureTuring gives the chain-or-antichain criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one allows two distinct singleton witnesses. A full antichain of size at least two has just one maximum antichain and has sweep dimension equal to its width.",
+      "clause": "upper-width-endpoint",
+      "conclusion": "The equivalence requires both existence of the two disjoint maximum antichains from upper equality and upper equality from their existence.",
+      "definitions": "A and B are antichains in the original order. Finset disjointness means they share no point, and width is the maximum antichain cardinality.",
+      "dependencies": "Corollary 2 gives the number twice the width. Proposition 4 gives extremal examples, and the third conjunct of Endpoints.result gives the general equivalence.",
+      "hypotheses": "Both witnesses live in the given finite carrier of size at least two. The claim imposes no order constraint between the two witnesses.",
+      "nonvacuity": "A complete two-level poset with two points per level has disjoint antichains of size two and attains upper value four by Proposition 4.",
+      "quantifiers": "For every eligible poset the right side asserts existence of a pair of subsets. The two subset cardinalities are each compared with the same width.",
+      "scope_and_credit": "The question of characterizing the upper equality case comes from Boldi and Vigna, §6, second bullet. TrureTuring supplies the two-antichain criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17a6c62c2138d81bcab61b8805db823c1ac4d73c391bc32eb55bacc84283351a",
+  "repository": "lean4human/L4H-20261209-145327-6F46-BoldiVignaGeneralSweepDimensionWidthEndpoints",
+  "reviewer_operation": "site-review-dc34Id_YQvyTMgRUmx_ezv8vKHKvKwb8lbjo2E20gjI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited frozen statement has one finite-poset hypothesis, the definitions of interval, sweep family, least sweep size, width and theta, and three conclusions. Section 2 and Definition 1 justify the domain and sweep quantifiers. Proposition 3 and Corollary 2 supply theta, the known inequality and both bound values. The final clause of the second bullet in §6 requests the equality classifications, and the frozen manuscript credits the general identity to the TrureTuring resolution. The target represents the formula and both directions of each classification.",
+  "source_digest": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812",
+  "target_id": "proposition"
+}
