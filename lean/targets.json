@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145327-6F46-BoldiVignaGeneralSweepDimensionWidthEndpoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(P\\) be a finite poset with at least two elements, and let \\(w(P)\\) be its width, the maximum size of an antichain. An interval \\(I\\subseteq P\\) is an order-convex subset. A sweep system of order \\(k\\) is a \\(k\\)-tuple of linear orders \\((\\preceq_i)_{i=1}^k\\) on \\(P\\) such that, for every interval \\(I\\) and every \\(y\\in P\\setminus I\\), some \\(i\\) satisfies \\(y\\preceq_i x\\) for every \\(x\\in I\\). Write \\(s(P)\\) for the smallest such \\(k\\).\n\nBoldi and Vigna ask which posets attain the lower bound \\(\\max(2,w(P))\\) or the upper bound \\(2w(P)\\). Prove the following classifications and the general formula supplied by the TrureTuring resolution. If \\(\\theta(P)\\) is the largest cardinality of a subset containing no strict three-element chain, then \\(s(P)=\\theta(P)\\). Moreover, \\(s(P)=\\max(2,w(P))\\) if and only if \\(P\\) is a chain or an antichain, and \\(s(P)=2w(P)\\) if and only if \\(P\\) contains two disjoint antichains of size \\(w(P)\\) each.",
+          "title": "General finite-poset sweep dimension and the two width endpoints (Boldi–Vigna)",
+          "value": "The formula computes sweep dimension from the maximum size of an induced subposet of height at most two. The equality classifications identify exactly which posets attain each extremum in the width bounds."
+        },
+        "zh": {
+          "statement": "设 \\(P\\) 是至少有两个元素的有限偏序集，记 \\(w(P)\\) 为其宽度，即反链的最大基数。区间 \\(I\\subseteq P\\) 指序凸子集。若 \\(P\\) 上的 \\(k\\) 个线性序 \\((\\preceq_i)_{i=1}^k\\) 满足对每个区间 \\(I\\) 和每个 \\(y\\in P\\setminus I\\)，都存在某个 \\(i\\)，使得对所有 \\(x\\in I\\) 都有 \\(y\\preceq_i x\\)，则称其为一个 \\(k\\) 阶扫掠系统。记 \\(s(P)\\) 为存在这类系统的最小 \\(k\\)。\n\nBoldi 和 Vigna 提问哪些偏序集达到下界 \\(\\max(2,w(P))\\) 或上界 \\(2w(P)\\)。证明以下分类及 TrureTuring 解答给出的一般公式。设 \\(\\theta(P)\\) 是不含严格三元素链的子集的最大基数，则 \\(s(P)=\\theta(P)\\)。此外，\\(s(P)=\\max(2,w(P))\\) 当且仅当 \\(P\\) 是链或反链，而 \\(s(P)=2w(P)\\) 当且仅当 \\(P\\) 含有两个不交且各自基数为 \\(w(P)\\) 的反链。",
+          "title": "有限偏序集的扫掠维数及宽度上下界的等号情形（Boldi–Vigna）",
+          "value": "该公式把扫掠维数归结为高度至多为二的诱导子偏序集的最大基数。等号分类给出了达到各个宽度界的充要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Boldi",
+          "Sebastiano Vigna"
+        ],
+        "locator": "arXiv:2610.41385v1, §6, second bullet, final clause, printed p. 31. See Definition 1 (p. 19), Proposition 3 (pp. 25–26), and Corollary 2 (p. 26).",
+        "path": "README.md",
+        "prior_credit": "Boldi and Vigna define θ in Proposition 3 and prove θ(P) ≤ s(P). Corollary 2 gives the width bounds, and Proposition 4 constructs examples attaining each admissible value. TrureTuring contributors prove the general formula and both equality classifications in Endpoints.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "94fc33aaa9a1d4d175f3e530411956a617dff1cd",
+        "sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812"
+      },
+      "state": "preparing",
+      "target_digest": "6f29644ce3c39d88286fcab47bcc5c031f9e5770a76382d3a5b3ea8d802c0fb1"
+    }
+  }
 }
