@@ -24,6 +24,30 @@
           "value": "该公式把扫掠维数归结为高度至多为二的诱导子偏序集的最大基数。等号分类给出了达到各个宽度界的充要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and full subsets are intervals. The empty one requires an existing sweep index on a nonempty carrier and the full one has no outside point. The size hypothesis excludes the empty and singleton carriers from all three conjuncts.",
+        "correspondence": {
+          "conclusion": "The target asserts the numerical identity and two equivalences. Lower equality characterizes chains and antichains. Upper equality characterizes the existence of two disjoint antichains each of maximum size.",
+          "correspondence": "The quantifiers preserve the choice of one sweep index for each interval and outside point, followed by all inside points. The two biconditionals preserve both logical directions and the three-chain exclusion uses the original order.",
+          "definitions": "The target uses all order-convex subsets as intervals. A system is a finite tuple of arbitrary linear orders. The dimension is the minimum tuple length, width is maximum antichain size, and theta is maximum size without a strict three-element chain.",
+          "hypotheses": "Every conjunct applies to every finite partially ordered carrier of size at least two. Decidable equality is a finite-set implementation assumption available classically.",
+          "reviewer": "site-review-dc34Id_YQvyTMgRUmx_ezv8vKHKvKwb8lbjo2E20gjI",
+          "scope": "The final clause of §6 bullet two asks for the general endpoint classifications. The same bullet also asks for dimensions of trees, products of chains and Boolean lattices. Their class-specific evaluations have their own source coordinates.",
+          "source_statement": "Boldi and Vigna, arXiv:2610.41385v1, §6, printed p. 31, second bullet, final clause, ask which posets attain the two bounds from Corollary 2. The frozen README adds the explicitly credited TrureTuring identity."
+        },
+        "dependencies": "Read §2 on printed pp. 3–4 for width and convexity, Definition 1 on p. 19 for sweeps, Proposition 3 on pp. 25–26 for theta, and Corollary 2 on p. 26 for the endpoints. The statement uses Mathlib definitions and finite constructions. The separate solution cites the fixed TrureTuring theorem.",
+        "domains": "The mathematical domain is all finite posets with at least two elements, as in Corollary 2. Orders carried by a sweep can be any linear orders on the same carrier.",
+        "evidence": {
+          "audit_sha256": "7cb176e7abd3398070a820d4ca2e251f5d04ea69e2c16943589e83bf72ab6e71",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17a6c62c2138d81bcab61b8805db823c1ac4d73c391bc32eb55bacc84283351a"
+        },
+        "nonvacuity": "The two-element chain satisfies the size hypothesis and attains both width bounds at two. The two-element antichain also satisfies the size hypothesis and attains the lower bound at two, while its upper bound is four.",
+        "preparer": "site-publication-94fc33aaa9a1d4d175f3e530411956a617dff1cd",
+        "reviewer": "site-review-dc34Id_YQvyTMgRUmx_ezv8vKHKvKwb8lbjo2E20gjI",
+        "source_sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812",
+        "target_digest": "6f29644ce3c39d88286fcab47bcc5c031f9e5770a76382d3a5b3ea8d802c0fb1"
+      },
       "source": {
         "authors": [
           "Paolo Boldi",
@@ -35,7 +59,7 @@
         "revision": "94fc33aaa9a1d4d175f3e530411956a617dff1cd",
         "sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f29644ce3c39d88286fcab47bcc5c031f9e5770a76382d3a5b3ea8d802c0fb1"
     }
   }
