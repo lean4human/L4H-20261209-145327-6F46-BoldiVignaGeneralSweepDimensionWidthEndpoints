@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(P\\) be a finite poset with at least two elements",
+      "id": "finite-poset-domain",
+      "lean_fragment": "∀ (α : Type) [Fintype α] [DecidableEq α] [PartialOrder α],\n    2 ≤ Fintype.card α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Intervals range over all order-convex subsets, including \\(\\varnothing\\) and \\(P\\).",
+      "id": "order-convex-interval",
+      "lean_fragment": "∀ ⦃a⦄, a ∈ I → ∀ ⦃b⦄, b ∈ I → ∀ ⦃z⦄, a ≤ z → z ≤ b → z ∈ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sweep system of order \\(k\\) is a \\(k\\)-tuple of linear orders \\((\\preceq_i)_{i=1}^k\\) on \\(P\\) such that, for every interval \\(I\\) and every \\(y\\in P\\setminus I\\), some \\(i\\) satisfies \\(y\\preceq_i x\\) for every \\(x\\in I\\).",
+      "id": "sweep-family",
+      "lean_fragment": "∃ orders : Fin k → α → α → Prop,\n    (∀ i, IsLinearOrder α (orders i)) ∧\n    (∀ I : Set α, IsInterval I → ∀ y, y ∉ I → ∃ i, ∀ x ∈ I, orders i y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(s(P)\\) for the smallest such \\(k\\).",
+      "id": "least-sweep-size",
+      "lean_fragment": "exact if h : ∃ k, HasSweep α k then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let \\(w(P)\\) be its width, the maximum size of an antichain.",
+      "id": "width",
+      "lean_fragment": "((Finset.univ : Finset α).powerset).sup fun S =>\n    if IsAntichain (· ≤ ·) (S : Set α) then S.card else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If \\(\\theta(P)\\) is the largest cardinality of a subset containing no strict three-element chain",
+      "id": "three-chain-free-maximum",
+      "lean_fragment": "def BoldiVignaSweep.ThreeChainFree {α : Type} [PartialOrder α] (S : Finset α) : Prop :=\n  ∀ ⦃a b c : α⦄, a ∈ S → b ∈ S → c ∈ S → ¬(a < b ∧ b < c)\n\n/-- The largest cardinality of a three-chain-free subset. -/\nnoncomputable def BoldiVignaSweep.theta (α : Type) [Fintype α] [DecidableEq α]\n    [PartialOrder α] : ℕ := by\n  classical\n  let candidates := (Finset.univ : Finset α).powerset.filter ThreeChainFree\n  exact (candidates.image Finset.card).max' ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following classifications and the general formula supplied by the TrureTuring resolution. If \\(\\theta(P)\\) is the largest cardinality of a subset containing no strict three-element chain, then \\(s(P)=\\theta(P)\\).",
+      "id": "general-formula",
+      "lean_fragment": "sweepDimension α = theta α ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(s(P)=\\max(2,w(P))\\) if and only if \\(P\\) is a chain or an antichain",
+      "id": "lower-width-endpoint",
+      "lean_fragment": "(sweepDimension α = max 2 (width α) ↔\n        IsChain (· ≤ ·) (Set.univ : Set α) ∨\n        IsAntichain (· ≤ ·) (Set.univ : Set α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(s(P)=2w(P)\\) if and only if \\(P\\) contains two disjoint antichains of size \\(w(P)\\) each.",
+      "id": "upper-width-endpoint",
+      "lean_fragment": "(sweepDimension α = 2 * width α ↔\n        ∃ A B : Finset α, IsAntichain (· ≤ ·) (A : Set α) ∧\n          IsAntichain (· ≤ ·) (B : Set α) ∧ Disjoint A B ∧\n          A.card = width α ∧ B.card = width α)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94fc33aaa9a1d4d175f3e530411956a617dff1cd",
+  "reading": {
+    "en": {
+      "contribution": "For every finite poset of size at least two, the target identifies sweep dimension with the maximum size of an induced subposet of height at most two and gives both width equality criteria.",
+      "credit": "Paolo Boldi and Sebastiano Vigna define sweep dimension and theta, prove the lower inequality and both width bounds, and ask for the equality cases. TrureTuring contributors establish the general identity and both equivalences in Endpoints.result.",
+      "motivation": "Corollary 2 bounds the number of sweeps needed to separate every convex interval from every outside point. Section 6 asks which posets attain each bound.",
+      "statement": "Let \\(P\\) be a finite poset with at least two elements, and let \\(w(P)\\) be its width, the maximum size of an antichain. An interval \\(I\\subseteq P\\) is an order-convex subset. A sweep system of order \\(k\\) is a \\(k\\)-tuple of linear orders \\((\\preceq_i)_{i=1}^k\\) on \\(P\\) such that, for every interval \\(I\\) and every \\(y\\in P\\setminus I\\), some \\(i\\) satisfies \\(y\\preceq_i x\\) for every \\(x\\in I\\). Write \\(s(P)\\) for the smallest such \\(k\\).\n\nBoldi and Vigna ask which posets attain the lower bound \\(\\max(2,w(P))\\) or the upper bound \\(2w(P)\\). Prove the following classifications and the general formula supplied by the TrureTuring resolution. If \\(\\theta(P)\\) is the largest cardinality of a subset containing no strict three-element chain, then \\(s(P)=\\theta(P)\\). Moreover, \\(s(P)=\\max(2,w(P))\\) if and only if \\(P\\) is a chain or an antichain, and \\(s(P)=2w(P)\\) if and only if \\(P\\) contains two disjoint antichains of size \\(w(P)\\) each.",
+      "title": "General finite-poset sweep dimension and the two width endpoints (Boldi–Vigna)"
+    },
+    "zh": {
+      "contribution": "对每个至少含两个元素的有限偏序集，目标给出扫掠维数与不含严格三元素链的最大子集基数之间的等式，并给出宽度上下界等号成立的充要条件。",
+      "credit": "Paolo Boldi 和 Sebastiano Vigna 定义扫掠维数与 θ，证明 θ 是扫掠维数的下界并给出两个宽度界，随后提出等号分类问题。一般等式及两个充要条件归于 TrureTuring 的 Endpoints.result。",
+      "motivation": "推论 2 用宽度约束将所有序凸区间与外点分离所需的扫掠序数。第 6 节追问哪些偏序集分别达到这两个界。",
+      "statement": "设 \\(P\\) 是至少有两个元素的有限偏序集，记 \\(w(P)\\) 为其宽度，即反链的最大基数。区间 \\(I\\subseteq P\\) 指序凸子集。若 \\(P\\) 上的 \\(k\\) 个线性序 \\((\\preceq_i)_{i=1}^k\\) 满足对每个区间 \\(I\\) 和每个 \\(y\\in P\\setminus I\\)，都存在某个 \\(i\\)，使得对所有 \\(x\\in I\\) 都有 \\(y\\preceq_i x\\)，则称其为一个 \\(k\\) 阶扫掠系统。记 \\(s(P)\\) 为存在这类系统的最小 \\(k\\)。\n\nBoldi 和 Vigna 提问哪些偏序集达到下界 \\(\\max(2,w(P))\\) 或上界 \\(2w(P)\\)。证明以下分类及 TrureTuring 解答给出的一般公式。设 \\(\\theta(P)\\) 是不含严格三元素链的子集的最大基数，则 \\(s(P)=\\theta(P)\\)。此外，\\(s(P)=\\max(2,w(P))\\) 当且仅当 \\(P\\) 是链或反链，而 \\(s(P)=2w(P)\\) 当且仅当 \\(P\\) 含有两个不交且各自基数为 \\(w(P)\\) 的反链。",
+      "title": "有限偏序集的扫掠维数及宽度上下界的等号情形（Boldi–Vigna）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145327-6F46-BoldiVignaGeneralSweepDimensionWidthEndpoints",
+  "review_scope": {
+    "boundary_cases": "Empty and full subsets are intervals. The empty one requires an existing sweep index on a nonempty carrier and the full one has no outside point. The size hypothesis excludes the empty and singleton carriers from all three conjuncts.",
+    "correspondence": {
+      "conclusion": "The target asserts the numerical identity and two equivalences. Lower equality characterizes chains and antichains. Upper equality characterizes the existence of two disjoint antichains each of maximum size.",
+      "correspondence": "The quantifiers preserve the choice of one sweep index for each interval and outside point, followed by all inside points. The two biconditionals preserve both logical directions and the three-chain exclusion uses the original order.",
+      "definitions": "The target uses all order-convex subsets as intervals. A system is a finite tuple of arbitrary linear orders. The dimension is the minimum tuple length, width is maximum antichain size, and theta is maximum size without a strict three-element chain.",
+      "hypotheses": "Every conjunct applies to every finite partially ordered carrier of size at least two. Decidable equality is a finite-set implementation assumption available classically.",
+      "reviewer": "site-review-dc34Id_YQvyTMgRUmx_ezv8vKHKvKwb8lbjo2E20gjI",
+      "scope": "The final clause of §6 bullet two asks for the general endpoint classifications. The same bullet also asks for dimensions of trees, products of chains and Boolean lattices. Their class-specific evaluations have their own source coordinates.",
+      "source_statement": "Boldi and Vigna, arXiv:2610.41385v1, §6, printed p. 31, second bullet, final clause, ask which posets attain the two bounds from Corollary 2. The frozen README adds the explicitly credited TrureTuring identity."
+    },
+    "dependencies": "Read §2 on printed pp. 3–4 for width and convexity, Definition 1 on p. 19 for sweeps, Proposition 3 on pp. 25–26 for theta, and Corollary 2 on p. 26 for the endpoints. The statement uses Mathlib definitions and finite constructions. The separate solution cites the fixed TrureTuring theorem.",
+    "domains": "The mathematical domain is all finite posets with at least two elements, as in Corollary 2. Orders carried by a sweep can be any linear orders on the same carrier.",
+    "nonvacuity": "The two-element chain satisfies the size hypothesis and attains both width bounds at two. The two-element antichain also satisfies the size hypothesis and attains the lower bound at two, while its upper bound is four.",
+    "preparer": "site-publication-94fc33aaa9a1d4d175f3e530411956a617dff1cd",
+    "reviewer": "site-review-dc34Id_YQvyTMgRUmx_ezv8vKHKvKwb8lbjo2E20gjI",
+    "source_sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812",
+    "target_digest": "6f29644ce3c39d88286fcab47bcc5c031f9e5770a76382d3a5b3ea8d802c0fb1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Boldi",
+      "Sebastiano Vigna"
+    ],
+    "locator": "arXiv:2610.41385v1, §6, second bullet, final clause, printed p. 31. See Definition 1 (p. 19), Proposition 3 (pp. 25–26), and Corollary 2 (p. 26).",
+    "path": "README.md",
+    "prior_credit": "Boldi and Vigna define θ in Proposition 3 and prove θ(P) ≤ s(P). Corollary 2 gives the width bounds, and Proposition 4 constructs examples attaining each admissible value. TrureTuring contributors prove the general formula and both equality classifications in Endpoints.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "94fc33aaa9a1d4d175f3e530411956a617dff1cd",
+    "sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812"
+  },
+  "source_digest": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812",
+  "sources": {
+    "README.md": {
+      "sha256": "603e3a8788b6965d8c22294487273f774fb4fed694c3c3955240766f59b88812"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Order.Antichain\nimport Mathlib.Order.Lattice.Nat\n\n/-- An interval is any order-convex subset of the given partial order. -/\ndef BoldiVignaSweep.IsInterval {α : Type} [PartialOrder α] (I : Set α) : Prop :=\n  ∀ ⦃a⦄, a ∈ I → ∀ ⦃b⦄, b ∈ I → ∀ ⦃z⦄, a ≤ z → z ≤ b → z ∈ I\n\n/-- Existence of a k-tuple of linear orders separating every interval from each outside point. -/\ndef BoldiVignaSweep.HasSweep (α : Type) [PartialOrder α] (k : ℕ) : Prop :=\n  ∃ orders : Fin k → α → α → Prop,\n    (∀ i, IsLinearOrder α (orders i)) ∧\n    (∀ I : Set α, IsInterval I → ∀ y, y ∉ I → ∃ i, ∀ x ∈ I, orders i y x)\n\n/-- The least size of a sweep system, with a default for carriers without a finite sweep. -/\nnoncomputable def BoldiVignaSweep.sweepDimension (α : Type) [PartialOrder α] : ℕ := by\n  classical\n  exact if h : ∃ k, HasSweep α k then Nat.find h else 0\n\n/-- A finite subset with no strict three-element chain. -/\ndef BoldiVignaSweep.ThreeChainFree {α : Type} [PartialOrder α] (S : Finset α) : Prop :=\n  ∀ ⦃a b c : α⦄, a ∈ S → b ∈ S → c ∈ S → ¬(a < b ∧ b < c)\n\n/-- The largest cardinality of a three-chain-free subset. -/\nnoncomputable def BoldiVignaSweep.theta (α : Type) [Fintype α] [DecidableEq α]\n    [PartialOrder α] : ℕ := by\n  classical\n  let candidates := (Finset.univ : Finset α).powerset.filter ThreeChainFree\n  exact (candidates.image Finset.card).max' (by\n    have hmem : (∅ : Finset α) ∈ candidates := by simp [candidates, ThreeChainFree]\n    exact ⟨0, Finset.mem_image.mpr ⟨∅, hmem, rfl⟩⟩)\n\nopen Classical in\n/-- The largest cardinality of an antichain. -/\nnoncomputable def BoldiVignaSweep.width (α : Type) [Fintype α] [PartialOrder α] : ℕ :=\n  ((Finset.univ : Finset α).powerset).sup fun S =>\n    if IsAntichain (· ≤ ·) (S : Set α) then S.card else 0\n\nopen BoldiVignaSweep in\n/-- The sweep-dimension formula and both width equality cases for finite posets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) [Fintype α] [DecidableEq α] [PartialOrder α],\n    2 ≤ Fintype.card α →\n      sweepDimension α = theta α ∧\n      (sweepDimension α = max 2 (width α) ↔\n        IsChain (· ≤ ·) (Set.univ : Set α) ∨\n        IsAntichain (· ≤ ·) (Set.univ : Set α)) ∧\n      (sweepDimension α = 2 * width α ↔\n        ∃ A B : Finset α, IsAntichain (· ≤ ·) (A : Set α) ∧\n          IsAntichain (· ≤ ·) (B : Set α) ∧ Disjoint A B ∧\n          A.card = width α ∧ B.card = width α)\n",
+    "state": "preparing",
+    "target_digest": "6f29644ce3c39d88286fcab47bcc5c031f9e5770a76382d3a5b3ea8d802c0fb1"
+  },
+  "target_id": "proposition"
+}
